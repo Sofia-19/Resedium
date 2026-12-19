@@ -51,7 +51,10 @@ ReSeDiUm/
 ### 01. Land Cover Classification (LCLU)
 **Annual land cover and crop mapping | Saxony-Anhalt, Germany | 2020–2025**
 
-![Land Cover Classification](figures/01_lclu_overview.png)
+<p align="center">
+  <img src="figures/01_lclu_overview.png" width="50%" alt="Land Cover Classification">
+</p>
+
 
 #### Overview & Methodology
 Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated starting from **2020** (with a 1-year processing lag) using **Google AlphaEarth Satellite Embeddings** and annual agricultural parcel declaration data from farmers in Brandenburg, obtained via the **[GeoBroker Brandenburg](https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=996f8fd1-c662-4975-b680-3b611fcb5d1f)** portal. 
