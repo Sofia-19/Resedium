@@ -111,20 +111,25 @@ Evaluating all individual crop classes yields an overall accuracy of **0.54** (`
 
 *(Note: 2 polygons were excluded due to missing/unmatched spatial overlap during raster extraction, resulting in $n = 457$ evaluated parcels).*
 
-![Confusion Matrices](figures/01_lclu_confusion_matrices.png) *(заміни шлях на твої матриці плутанини)*
+<table>
+  <tr>
+    <td align="center">
+      <img src="figures/01_lclu_confusion_matrix.png" width="420" alt="Full Crop Classes Confusion Matrix">
+      <br>
+      <sub><b>(a)</b> Full Crop Classification (OA = 0.54)</sub>
+    </td>
+    <td align="center">
+      <img src="figures/02_lclu_confusion_matrix.png" width="420" alt="Merged Cereals Confusion Matrix">
+      <br>
+      <sub><b>(b)</b> Merged Cereals Classification (OA = 0.80)</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ##### 2. Accuracy by Original Sub-Crop Categories (`code_bez`)
 Disaggregating validation results by the original German agricultural declaration codes (`code_bez`) reveals a clear distinction between **winter** and **summer** cultivars: winter crops (*Winterraps: 100%, Wintergerste: 95%, Winterweichweizen: 90%*) achieve high accuracy, whereas summer cereals (*Sommerweichweizen: 16%, Sommergerste: 10%, Sommertriticale: 6%*) are frequently confused with oats (*Sommerhafer: 90%*).
-
-<details>
-<summary><b>Click to expand detailed accuracy table by original sub-crop classes (<code>code_bez</code>)</b></summary>
-<br>
-
-<details>
-<summary><b>Click to expand detailed accuracy table by original sub-crop classes (<code>code_bez</code>)</b></summary>
-<br>
 
 | ID | Target Class | Original German Code (`code_bez`) | Total ($n$) | Correct | Accuracy | Top Predicted Class |
 | :-: | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -152,8 +157,6 @@ Disaggregating validation results by the original German agricultural declaratio
 | **11** | Potato | Stärkekartoffeln | 20 | 10 | 🟡 **50%** | 🟢 Potato |
 | **12** | Legumes | Sojabohnen | 20 | 0 | 🔴 **0%** | 🔴 Sunflower |
 | **13** | Forage mixtures | Gemenge Leguminosen / Getreide | 20 | 2 | 🔴 **10%** | 🔴 Oats |
-
-</details>
 
 ##### 3. Within-Polygon Purity & Spatial Consistency
 To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-level purity metrics were computed inside each reference polygon. Major crops (*Barley, Rapeseed, Wheat, Maize, Oats, Sugar beet*) exhibit high spatial consistency, with **median polygon purity exceeding 94%–96%** and low internal pixel noise.
