@@ -60,39 +60,125 @@ Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated startin
 * **Training Dataset:** The primary agricultural reference dataset from Brandenburg was augmented with manually digitized reference polygons derived through visual interpretation of **Sentinel-2** imagery to cover non-agricultural classes (*Artificial*, *Forest*, *Damaged Forest*, and *Water*).
 
 **Reproducibility & Code Links:**
-* 📦 **[Training & Reference Dataset](datasets/01_land_cover/)** *(заміни на точний шлях до файлу)*
-* 🛠️ **[Training Data Preparation Notebook](notebooks/01_land_cover/data_preparation.ipynb)** *(заміни на точну назву файлу)*
-* 💻 **[LCLU Classification & Post-Processing Notebook](notebooks/01_land_cover/lclu_classification.ipynb)** *(заміни на точну назву файлу)*
+* 📦 **[Training & Reference Dataset](datasets/land_cover_classification/train_samples)**
+* 🛠️ **[Training Data Preparation Notebook](notebooks/01_prepare_lclu_samples.ipynb)**
+* 💻 **[LCLU Classification & Post-Processing Notebook](notebooks/02_lclu_classification_residium.ipynb)**
+* 📊 **[In-Situ Validation & Accuracy Assessment Notebook](notebooks/validate_lclu_insitu_2021.ipynb)**
 
 ---
 
 #### Classification Scheme (20 Classes)
 
-| ID | Class Name | Color | HEX |
-| :-: | :--- | :---: | :--- |
-| **1** | Artificial | ![#ff0900](https://shields.io) | `#ff0900` |
-| **2** | Wheat | ![#acff00](https://shields.io) | `#acff00` |
-| **3** | Rapeseed | ![#b03434](https://shields.io) | `#b03434` |
-| **4** | Maize | ![#86572b](https://shields.io) | `#86572b` |
-| **5** | Sugar beet | ![#35e7ff](https://shields.io) | `#35e7ff` |
-| **6** | Sunflower | ![#ffaccc](https://shields.io) | `#ffaccc` |
-| **7** | Oats | ![#ffff00](https://shields.io) | `#ffff00` |
-| **8** | Barley | ![#ecc900](https://shields.io) | `#ecc900` |
-| **9** | Rye | ![#ff9600](https://shields.io) | `#ff9600` |
-| **10** | Triticale | ![#686d8d](https://shields.io) | `#686d8d` |
-| **11** | Potato | ![#8326c1](https://shields.io) | `#8326c1` |
-| **12** | Legumes | ![#cc8e46](https://shields.io) | `#cc8e46` |
-| **13** | Forage mixtures | ![#6e7c00](https://shields.io) | `#6e7c00` |
-| **14** | Other crops | ![#63ffba](https://shields.io) | `#63ffba` |
-| **15** | Grassland | ![#a8d878](https://shields.io) | `#a8d878` |
-| **16** | Trees | ![#228b22](https://shields.io) | `#228b22` |
-| **17** | Forest | ![#006400](https://shields.io) | `#006400` |
-| **18** | Damaged Forest | ![#808080](https://shields.io) | `#808080` |
-| **19** | Bareland | ![#000000](https://shields.io) | `#000000` |
-| **20** | Water | ![#004cff](https://shields.io) | `#004cff` |
+| ID | Class Name | Color | ID | Class Name | Color |
+| :-: | :--- | :--- | :-: | :--- | :--- |
+| **1** | Artificial | `#ff0900` | **11** | Potato | `#8326c1` |
+| **2** | Wheat | `#acff00` | **12** | Legumes | `#cc8e46` |
+| **3** | Rapeseed | `#b03434` | **13** | Forage mixtures | `#6e7c00` |
+| **4** | Maize | `#86572b` | **14** | Other crops | `#63ffba` |
+| **5** | Sugar beet | `#35e7ff` | **15** | Grassland | `#a8d878` |
+| **6** | Sunflower | `#ffaccc` | **16** | Trees | `#228b22` |
+| **7** | Oats | `#ffff00` | **17** | Forest | `#006400` |
+| **8** | Barley | `#ecc900` | **18** | Damaged Forest | `#808080` |
+| **9** | Rye | `#ff9600` | **19** | Bareland | `#000000` |
+| **10** | Triticale | `#686d8d` | **20** | Water | `#004cff` |
 
 ---
 
 #### Validation
-The Saxony-Anhalt LCLU map was validated against an independent random sample of in-situ agricultural reference data for **2021**, provided by the Ministry of Agriculture of Saxony-Anhalt (*Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt* / MLU).
+
+The Saxony-Anhalt LCLU map was validated against an artificially balanced random sample of **459 in-situ agricultural polygons** for **2021**, provided by the Ministry of Agriculture of Saxony-Anhalt (*Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt* / MLU). Because the reference dataset focuses on arable farming, validation was conducted specifically across **crop classes** (excluding non-agricultural land cover).
+
+##### 1. Crop Classification Accuracy (Detailed vs. Merged Cereals)
+Evaluating all individual crop classes yields an overall accuracy of **0.54** (`weighted F1 = 0.53`), primarily due to spectral and phenological overlap among different cereal species. When individual cereals (*Wheat, Barley, Oats, Rye, Triticale*) are aggregated into a single **Cereals** class, overall accuracy rises to **0.80** (`weighted F1 = 0.80`), demonstrating strong separability among major crop groups (*Rapeseed: F1 = 0.92, Maize: F1 = 0.92, Cereals: F1 = 0.93*).
+
+| Crop Class | Support ($n$) | Precision (Full) | Recall (Full) | F1-score (Full) | Precision (Merged) | Recall (Merged) | F1-score (Merged) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Rapeseed** | 23 | 0.88 | 0.96 | **0.92** | 0.88 | 0.96 | **0.92** |
+| **Maize** | 59 | 0.89 | 0.95 | **0.92** | 0.89 | 0.95 | **0.92** |
+| **Sugar beet** | 20 | 0.62 | 0.90 | **0.73** | 0.62 | 0.90 | **0.73** |
+| **Potato** | 60 | 0.77 | 0.68 | **0.73** | 0.77 | 0.68 | **0.73** |
+| **Sunflower** | 20 | 0.37 | 0.65 | **0.47** | 0.37 | 0.65 | **0.47** |
+| **Forage mixtures** | 20 | 0.33 | 0.10 | **0.15** | 0.33 | 0.10 | **0.15** |
+| **Legumes** | 20 | 0.00 | 0.00 | **0.00** | 0.00 | 0.00 | **0.00** |
+| *— Wheat* | *79* | *0.67* | *0.52* | *0.59* | — | — | — |
+| *— Barley* | *40* | *0.44* | *0.53* | *0.48* | — | — | — |
+| *— Oats* | *40* | *0.25* | *0.50* | *0.33* | — | — | — |
+| *— Rye* | *40* | *0.39* | *0.17* | *0.24* | — | — | — |
+| *— Triticale* | *36* | *0.29* | *0.17* | *0.21* | — | — | — |
+| **Cereals (Merged)** | **235** | — | — | — | **0.94** | **0.91** | **0.93** |
+| **Overall Accuracy** | **457** | — | — | **0.54** | — | — | **0.80** |
+| **Weighted Avg** | **457** | **0.55** | **0.54** | **0.53** | **0.80** | **0.80** | **0.80** |
+
+*(Note: 2 polygons were excluded due to missing/unmatched spatial overlap during raster extraction, resulting in $n = 457$ evaluated parcels).*
+
+![Confusion Matrices](figures/01_lclu_confusion_matrices.png) *(заміни шлях на твої матриці плутанини)*
+
+---
+
+##### 2. Accuracy by Original Sub-Crop Categories (`code_bez`)
+Disaggregating validation results by the original German agricultural declaration codes (`code_bez`) reveals a clear distinction between **winter** and **summer** cultivars: winter crops (*Winterraps: 100%, Wintergerste: 95%, Winterweichweizen: 90%*) achieve high accuracy, whereas summer cereals (*Sommerweichweizen: 16%, Sommergerste: 10%, Sommertriticale: 6%*) are frequently confused with oats (*Sommerhafer: 90%*).
+
+<details>
+<summary><b>Click to expand detailed accuracy table by original sub-crop classes (<code>code_bez</code>)</b></summary>
+<br>
+
+<details>
+<summary><b>Click to expand detailed accuracy table by original sub-crop classes (<code>code_bez</code>)</b></summary>
+<br>
+
+| ID | Target Class | Original German Code (`code_bez`) | Total ($n$) | Correct | Accuracy | Top Predicted Class |
+| :-: | :--- | :--- | :---: | :---: | :---: | :--- |
+| **2** | Wheat | Winterweichweizen | 20 | 18 | 🟢 **90%** | 🟢 Wheat |
+| **2** | Wheat | Winterhartweizen / Durum | 20 | 15 | 🟢 **75%** | 🟢 Wheat |
+| **2** | Wheat | Sommerhartweizen / Durum | 20 | 5 | 🔴 **25%** | 🔴 Oats |
+| **2** | Wheat | Sommerweichweizen | 19 | 3 | 🔴 **16%** | 🔴 Oats |
+| **3** | Rapeseed | Winterraps | 20 | 20 | 🟢 **100%** | 🟢 Rapeseed |
+| **3** | Rapeseed | Sommerraps | 3 | 2 | 🟡 **67%** | 🟢 Rapeseed |
+| **4** | Maize | Mais (Biogas) | 19 | 19 | 🟢 **100%** | 🟢 Maize |
+| **4** | Maize | Mais (ohne Silomais NC 411) | 20 | 19 | 🟢 **95%** | 🟢 Maize |
+| **4** | Maize | Silomais (als Hauptfutter) | 20 | 18 | 🟢 **90%** | 🟢 Maize |
+| **5** | Sugar beet | Zuckerrüben | 20 | 18 | 🟢 **90%** | 🟢 Sugar beet |
+| **6** | Sunflower | Sonnenblumen | 20 | 13 | 🟡 **65%** | 🟢 Sunflower |
+| **7** | Oats | Sommerhafer | 20 | 18 | 🟢 **90%** | 🟢 Oats |
+| **7** | Oats | Winterhafer | 20 | 2 | 🔴 **10%** | 🔴 Triticale |
+| **8** | Barley | Wintergerste | 20 | 19 | 🟢 **95%** | 🟢 Barley |
+| **8** | Barley | Sommergerste | 20 | 2 | 🔴 **10%** | 🔴 Oats |
+| **9** | Rye | Winterroggen, Winter-Waldstaudenroggen | 20 | 6 | 🔴 **30%** | 🔴 Barley |
+| **9** | Rye | Sommerroggen, Sommer-Waldstaudenroggen | 20 | 1 | 🔴 **5%** | 🔴 Oats |
+| **10** | Triticale | Wintertriticale | 20 | 5 | 🔴 **25%** | 🔴 Barley |
+| **10** | Triticale | Sommertriticale | 16 | 1 | 🔴 **6%** | 🔴 Oats |
+| **11** | Potato | Pflanzkartoffeln | 20 | 17 | 🟢 **85%** | 🟢 Potato |
+| **11** | Potato | Kartoffeln (Speise) | 20 | 14 | 🟡 **70%** | 🟢 Potato |
+| **11** | Potato | Stärkekartoffeln | 20 | 10 | 🟡 **50%** | 🟢 Potato |
+| **12** | Legumes | Sojabohnen | 20 | 0 | 🔴 **0%** | 🔴 Sunflower |
+| **13** | Forage mixtures | Gemenge Leguminosen / Getreide | 20 | 2 | 🔴 **10%** | 🔴 Oats |
+
+</details>
+
+##### 3. Within-Polygon Purity & Spatial Consistency
+To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-level purity metrics were computed inside each reference polygon. Major crops (*Barley, Rapeseed, Wheat, Maize, Oats, Sugar beet*) exhibit high spatial consistency, with **median polygon purity exceeding 94%–96%** and low internal pixel noise.
+
+![Distribution of Polygon Purity by Class](figures/01_lclu_polygon_purity.png) 
+
+<details>
+<summary><b>Click to expand within-polygon purity metrics table</b></summary>
+<br>
+
+| Crop Class | Polygons ($n$) | Mean Purity (%) | Median Purity (%) | Mean Noise (%) | Mean Diversity | Mode Agreement (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Barley** | 40 | 92.00 | 95.70 | 8.00 | 0.20 | 97.50 |
+| **Rapeseed** | 23 | 91.10 | 96.22 | 8.90 | 0.08 | 95.65 |
+| **Wheat** | 80 | 89.81 | 96.37 | 10.19 | 0.17 | 93.75 |
+| **Maize** | 60 | 89.45 | 96.98 | 10.55 | 0.06 | 93.33 |
+| **Oats** | 40 | 88.85 | 94.99 | 11.15 | 0.20 | 97.50 |
+| **Sugar beet** | 20 | 86.16 | 96.55 | 13.84 | 0.06 | 90.00 |
+| **Triticale** | 36 | 82.83 | 93.88 | 17.17 | 0.24 | 86.11 |
+| **Rye** | 40 | 72.24 | 91.92 | 27.76 | 0.26 | 77.50 |
+| **Potato** | 60 | 60.27 | 74.98 | 39.73 | 0.19 | 68.33 |
+| **Sunflower** | 20 | 57.13 | 67.03 | 42.87 | 0.24 | 65.00 |
+| **Forage mixtures** | 20 | 6.54 | 0.00 | 93.46 | 0.25 | 10.00 |
+| **Legumes** | 20 | 1.73 | 0.00 | 98.27 | 0.25 | 0.00 |
+
+</details>
+
 
