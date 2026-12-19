@@ -54,7 +54,7 @@ ReSeDiUm/
 ![Land Cover Classification](figures/01_lclu_overview.png)
 
 #### Overview & Methodology
-Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated starting from **2020** (with a 1-year processing lag) using **Google AlphaEarth Satellite Embeddings** and annual agricultural parcel declaration data from farmers in Brandenburg, obtained via the **[GeoBroker Brandenburg](https://geobasis-bb.de)** portal. 
+Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated starting from **2020** (with a 1-year processing lag) using **Google AlphaEarth Satellite Embeddings** and annual agricultural parcel declaration data from farmers in Brandenburg, obtained via the **[GeoBroker Brandenburg](https://geobroker.geobasis-bb.de/gbss.php?MODE=GetProductInformation&PRODUCTID=996f8fd1-c662-4975-b680-3b611fcb5d1f)** portal. 
 
 * **Classification & Post-Processing:** Supervised classification is performed using our custom Python library (`resedium`), which integrates Google Earth Engine (GEE) cloud workflows with local spatial processing. Following the initial pixel-wise classification, the resulting maps are smoothed using a **3×3 pixel majority filter** (implemented in the `resedium` library) to reduce salt-and-pepper noise.
 * **Training Dataset:** The primary agricultural reference dataset from Brandenburg was augmented with manually digitized reference polygons derived through visual interpretation of **Sentinel-2** imagery to cover non-agricultural classes (*Artificial*, *Forest*, *Damaged Forest*, and *Water*).
