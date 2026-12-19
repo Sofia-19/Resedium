@@ -52,7 +52,7 @@ ReSeDiUm/
 **Annual land cover and crop mapping | Saxony-Anhalt, Germany | 2020–2025**
 
 <p align="center">
-  <img src="figures/01_lclu_overview.png" width="50%" alt="Land Cover Classification">
+  <img src="figures/01_lclu_overview.png" width="70%" alt="Land Cover Classification">
 </p>
 
 
@@ -65,6 +65,7 @@ Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated startin
 **Reproducibility & Code Links:**
 * 📦 **[Training & Reference Dataset](datasets/land_cover_classification/train_samples)**
 * 🛠️ **[Training Data Preparation Notebook](notebooks/01_prepare_lclu_samples.ipynb)**
+* 🌍 **[Alternative LCLU Classification Script (GEE Code Editor)](gee_scripts/01_land_cover/lclu_classification.js)
 * 💻 **[LCLU Classification & Post-Processing Notebook](notebooks/02_lclu_classification_residium.ipynb)**
 * 📊 **[In-Situ Validation & Accuracy Assessment Notebook](notebooks/validate_lclu_insitu_2021.ipynb)**
 
