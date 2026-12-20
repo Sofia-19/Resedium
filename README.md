@@ -95,25 +95,13 @@ The Saxony-Anhalt LCLU map was validated against an artificially balanced random
 ##### 1. Crop Classification Accuracy (Detailed vs. Merged Cereals)
 Evaluating all individual crop classes yields an overall accuracy of **0.54** (`weighted F1 = 0.53`), primarily due to spectral and phenological overlap among different cereal species. When individual cereals (*Wheat, Barley, Oats, Rye, Triticale*) are aggregated into a single **Cereals** class, overall accuracy rises to **0.80** (`weighted F1 = 0.80`), demonstrating strong separability among major crop groups (*Rapeseed: F1 = 0.92, Maize: F1 = 0.92, Cereals: F1 = 0.93*).
 
-
-| Crop Class | $n$ | Precision | Recall | F1-score |
-| :--- | :---: | :---: | :---: | :---: |
-| **Rapeseed** | 23 | 0.88 | 0.96 | **0.92** |
-| **Maize** | 59 | 0.89 | 0.95 | **0.92** |
-| **Sugar beet** | 20 | 0.62 | 0.90 | **0.73** |
-| **Potato** | 60 | 0.77 | 0.68 | **0.73** |
-| **Sunflower** | 20 | 0.37 | 0.65 | **0.47** |
-| **Forage mixtures** | 20 | 0.33 | 0.10 | **0.15** |
-| **Legumes** | 20 | 0.00 | 0.00 | **0.00** |
-| *— Wheat* | *79* | *0.67* | *0.52* | *0.59* |
-| *— Barley* | *40* | *0.44* | *0.53* | *0.48* |
-| *— Oats* | *40* | *0.25* | *0.50* | *0.33* |
-| *— Rye* | *40* | *0.39* | *0.17* | *0.24* |
-| *— Triticale* | *36* | *0.29* | *0.17* | *0.21* |
-| **Cereals (Merged)** | **235** | **0.94** | **0.91** | **0.93** |
-| **Overall Accuracy (Full / Merged)** | **457** | — | — | **0.54 / 0.80** |
-| **Weighted Avg (Full / Merged)** | **457** | **0.55 / 0.80** | **0.54 / 0.80** | **0.53 / 0.80** |
-
+| Metric | Rapeseed | Maize | Sugar beet | Potato | Sunflower | Forage mix. | Legumes | *Wheat* | *Barley* | *Oats* | *Rye* | *Triticale* | **Cereals** *(Merged)* | **Overall / Weighted** *(Full → Merged)* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Support ($n$)** | 23 | 59 | 20 | 60 | 20 | 20 | 20 | *79* | *40* | *40* | *40* | *36* | **235** | **457** |
+| **Precision** | 0.88 | 0.89 | 0.62 | 0.77 | 0.37 | 0.33 | 0.00 | *0.67* | *0.44* | *0.25* | *0.39* | *0.29* | **0.94** | **0.55 → 0.80** |
+| **Recall** | 0.96 | 0.95 | 0.90 | 0.68 | 0.65 | 0.10 | 0.00 | *0.52* | *0.53* | *0.50* | *0.17* | *0.17* | **0.91** | **0.54 → 0.80** |
+| **F1-score** | **0.92** | **0.92** | **0.73** | **0.73** | **0.47** | **0.15** | **0.00** | *0.59* | *0.48* | *0.33* | *0.24* | *0.21* | **0.93** | **0.53 → 0.80** |
+| **Accuracy** | — | — | — | — | — | — | — | — | — | — | — | — | — | **0.54 → 0.80** |
 
 <table>
   <tr>
@@ -135,32 +123,7 @@ Evaluating all individual crop classes yields an overall accuracy of **0.54** (`
 ##### 2. Accuracy by Original Sub-Crop Categories (`code_bez`)
 Disaggregating validation results by the original German agricultural declaration codes (`code_bez`) reveals a clear distinction between **winter** and **summer** cultivars: winter crops (*Winterraps: 100%, Wintergerste: 95%, Winterweichweizen: 90%*) achieve high accuracy, whereas summer cereals (*Sommerweichweizen: 16%, Sommergerste: 10%, Sommertriticale: 6%*) are frequently confused with oats (*Sommerhafer: 90%*).
 
-| ID | Target Class | Original German Code (`code_bez`) | Total ($n$) | Correct | Accuracy | Top Predicted Class |
-| :-: | :--- | :--- | :---: | :---: | :---: | :--- |
-| **2** | Wheat | Winterweichweizen | 20 | 18 | 🟢 **90%** | 🟢 Wheat |
-| **2** | Wheat | Winterhartweizen / Durum | 20 | 15 | 🟢 **75%** | 🟢 Wheat |
-| **2** | Wheat | Sommerhartweizen / Durum | 20 | 5 | 🔴 **25%** | 🔴 Oats |
-| **2** | Wheat | Sommerweichweizen | 19 | 3 | 🔴 **16%** | 🔴 Oats |
-| **3** | Rapeseed | Winterraps | 20 | 20 | 🟢 **100%** | 🟢 Rapeseed |
-| **3** | Rapeseed | Sommerraps | 3 | 2 | 🟡 **67%** | 🟢 Rapeseed |
-| **4** | Maize | Mais (Biogas) | 19 | 19 | 🟢 **100%** | 🟢 Maize |
-| **4** | Maize | Mais (ohne Silomais NC 411) | 20 | 19 | 🟢 **95%** | 🟢 Maize |
-| **4** | Maize | Silomais (als Hauptfutter) | 20 | 18 | 🟢 **90%** | 🟢 Maize |
-| **5** | Sugar beet | Zuckerrüben | 20 | 18 | 🟢 **90%** | 🟢 Sugar beet |
-| **6** | Sunflower | Sonnenblumen | 20 | 13 | 🟡 **65%** | 🟢 Sunflower |
-| **7** | Oats | Sommerhafer | 20 | 18 | 🟢 **90%** | 🟢 Oats |
-| **7** | Oats | Winterhafer | 20 | 2 | 🔴 **10%** | 🔴 Triticale |
-| **8** | Barley | Wintergerste | 20 | 19 | 🟢 **95%** | 🟢 Barley |
-| **8** | Barley | Sommergerste | 20 | 2 | 🔴 **10%** | 🔴 Oats |
-| **9** | Rye | Winterroggen, Winter-Waldstaudenroggen | 20 | 6 | 🔴 **30%** | 🔴 Barley |
-| **9** | Rye | Sommerroggen, Sommer-Waldstaudenroggen | 20 | 1 | 🔴 **5%** | 🔴 Oats |
-| **10** | Triticale | Wintertriticale | 20 | 5 | 🔴 **25%** | 🔴 Barley |
-| **10** | Triticale | Sommertriticale | 16 | 1 | 🔴 **6%** | 🔴 Oats |
-| **11** | Potato | Pflanzkartoffeln | 20 | 17 | 🟢 **85%** | 🟢 Potato |
-| **11** | Potato | Kartoffeln (Speise) | 20 | 14 | 🟡 **70%** | 🟢 Potato |
-| **11** | Potato | Stärkekartoffeln | 20 | 10 | 🟡 **50%** | 🟢 Potato |
-| **12** | Legumes | Sojabohnen | 20 | 0 | 🔴 **0%** | 🔴 Sunflower |
-| **13** | Forage mixtures | Gemenge Leguminosen / Getreide | 20 | 2 | 🔴 **10%** | 🔴 Oats |
+![Accuracy by Original Sub-Crop Categories](figures/accuracy_by_crops.png)
 
 ##### 3. Within-Polygon Purity & Spatial Consistency
 To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-level purity metrics were computed inside each reference polygon. Major crops (*Barley, Rapeseed, Wheat, Maize, Oats, Sugar beet*) exhibit high spatial consistency, with **median polygon purity exceeding 94%–96%** and low internal pixel noise.
