@@ -176,7 +176,7 @@ Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Senti
 **Annual forest condition and disturbance mapping (10 m resolution) | Saxony-Anhalt, Germany | 2018–Present**
 
 <p align="center">
-  <img src="figures/forest_state_overview.png" width="50%" alt="Forest State Classification Overview">
+  <img src="figures/forest_state_overview.png" width="80%" alt="Forest State Classification Overview">
 </p>
 
 ### Overview & Methodology
@@ -220,8 +220,39 @@ To capture both instantaneous spectral properties and multi-year disturbance tra
 
 ---
 
-### Forest Condition Dynamics (2018–Present)
-*(Тут вставимо графік змін площ і табличку по роках)*
+#### Forest Condition Dynamics (2018–2025)
+
+Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturbance recovery trajectory**. Following severe drought and bark beetle outbreaks—which peaked in **2020** for standing deadwood and in **2022** for pest-induced bareland—damaged stands have progressively transitioned into regenerating forest. By **2025**, the **Recovering** class expanded substantially, while active deadwood and bareland areas declined sharply.
+
+<p align="center">
+  <img src="figures/forest_state_area_chart.png" width="85%" alt="Annual Forest State Area Dynamics Chart (ha)">
+  <br>
+  <sub><b>(a)</b> Multi-year area trajectories of forest condition classes across Saxony-Anhalt (2018–2025).</sub>
+</p>
+
+<p align="center">
+  <img src="figures/forest_state_area_table.png" width="85%" alt="Annual Forest State Area Dynamics Heatmap Table (ha)">
+  <br>
+  <sub><b>(b)</b> Annual area breakdown (in hectares) across forest condition categories (2018–2025).</sub>
+</p>
+
+<details>
+<summary><b>Click to expand copyable area statistics table (ha)</b></summary>
+<br>
+
+| Year | Healthy (ha) | Burned (ha) | Bareland *(Pest-Induced)* (ha) | Dead trees *(Pest-Induced)* (ha) | Logging / Thinning (ha) | Recovering (ha) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **2018** | 477,270.0 | 647.5 | 227.2 | 345.9 | 5,523.6 | 599.7 |
+| **2019** | 473,532.1 | 316.2 | 1,167.2 | 2,079.7 | 5,556.1 | 1,962.5 |
+| **2020** | 456,137.4 | 95.7 | 6,555.8 | 9,417.1 | 8,667.3 | 3,740.6 |
+| **2021** | 448,310.7 | 63.3 | 10,192.7 | 5,894.3 | 4,396.1 | 15,756.8 |
+| **2022** | 438,629.0 | 224.3 | 15,045.2 | 4,771.3 | 9,374.9 | 16,569.2 |
+| **2023** | 438,278.0 | 54.5 | 14,119.5 | 3,097.9 | 5,070.3 | 23,993.6 |
+| **2024** | 437,316.1 | 157.2 | 5,950.5 | 1,278.9 | 4,122.2 | 35,788.9 |
+| **2025** | 437,050.3 | 128.2 | 3,135.1 | 160.9 | 3,632.6 | 40,506.7 |
+
+</details>
+
 
 
 
