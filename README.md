@@ -88,42 +88,42 @@ Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated startin
 
 ---
 
-#### Validation
+### Validation
 
-The Saxony-Anhalt LCLU map was validated against an artificially balanced random sample of **459 in-situ agricultural polygons** for **2021**, provided by the Ministry of Agriculture of Saxony-Anhalt (*Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt* / MLU). Because the reference dataset focuses on arable farming, validation was conducted specifically across **crop classes** (excluding non-agricultural land cover).
+The Saxony-Anhalt LCLU map was validated against an artificially balanced random sample of **457 in-situ agricultural polygons** for **2021**, provided by the Ministry of Agriculture of Saxony-Anhalt (*Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt* / MLU). Because the reference dataset focuses on arable farming, validation was conducted specifically across **crop classes** (excluding non-agricultural land cover).
 
 ##### 1. Crop Classification Accuracy (Detailed vs. Merged Cereals)
 Evaluating all individual crop classes yields an overall accuracy of **0.54** (`weighted F1 = 0.53`), primarily due to spectral and phenological overlap among different cereal species. When individual cereals (*Wheat, Barley, Oats, Rye, Triticale*) are aggregated into a single **Cereals** class, overall accuracy rises to **0.80** (`weighted F1 = 0.80`), demonstrating strong separability among major crop groups (*Rapeseed: F1 = 0.92, Maize: F1 = 0.92, Cereals: F1 = 0.93*).
 
-| Crop Class | Support ($n$) | Precision (Full) | Recall (Full) | F1-score (Full) | Precision (Merged) | Recall (Merged) | F1-score (Merged) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Rapeseed** | 23 | 0.88 | 0.96 | **0.92** | 0.88 | 0.96 | **0.92** |
-| **Maize** | 59 | 0.89 | 0.95 | **0.92** | 0.89 | 0.95 | **0.92** |
-| **Sugar beet** | 20 | 0.62 | 0.90 | **0.73** | 0.62 | 0.90 | **0.73** |
-| **Potato** | 60 | 0.77 | 0.68 | **0.73** | 0.77 | 0.68 | **0.73** |
-| **Sunflower** | 20 | 0.37 | 0.65 | **0.47** | 0.37 | 0.65 | **0.47** |
-| **Forage mixtures** | 20 | 0.33 | 0.10 | **0.15** | 0.33 | 0.10 | **0.15** |
-| **Legumes** | 20 | 0.00 | 0.00 | **0.00** | 0.00 | 0.00 | **0.00** |
-| *— Wheat* | *79* | *0.67* | *0.52* | *0.59* | — | — | — |
-| *— Barley* | *40* | *0.44* | *0.53* | *0.48* | — | — | — |
-| *— Oats* | *40* | *0.25* | *0.50* | *0.33* | — | — | — |
-| *— Rye* | *40* | *0.39* | *0.17* | *0.24* | — | — | — |
-| *— Triticale* | *36* | *0.29* | *0.17* | *0.21* | — | — | — |
-| **Cereals (Merged)** | **235** | — | — | — | **0.94** | **0.91** | **0.93** |
-| **Overall Accuracy** | **457** | — | — | **0.54** | — | — | **0.80** |
-| **Weighted Avg** | **457** | **0.55** | **0.54** | **0.53** | **0.80** | **0.80** | **0.80** |
 
-*(Note: 2 polygons were excluded due to missing/unmatched spatial overlap during raster extraction, resulting in $n = 457$ evaluated parcels).*
+| Crop Class | $n$ | Precision | Recall | F1-score |
+| :--- | :---: | :---: | :---: | :---: |
+| **Rapeseed** | 23 | 0.88 | 0.96 | **0.92** |
+| **Maize** | 59 | 0.89 | 0.95 | **0.92** |
+| **Sugar beet** | 20 | 0.62 | 0.90 | **0.73** |
+| **Potato** | 60 | 0.77 | 0.68 | **0.73** |
+| **Sunflower** | 20 | 0.37 | 0.65 | **0.47** |
+| **Forage mixtures** | 20 | 0.33 | 0.10 | **0.15** |
+| **Legumes** | 20 | 0.00 | 0.00 | **0.00** |
+| *— Wheat* | *79* | *0.67* | *0.52* | *0.59* |
+| *— Barley* | *40* | *0.44* | *0.53* | *0.48* |
+| *— Oats* | *40* | *0.25* | *0.50* | *0.33* |
+| *— Rye* | *40* | *0.39* | *0.17* | *0.24* |
+| *— Triticale* | *36* | *0.29* | *0.17* | *0.21* |
+| **Cereals (Merged)** | **235** | **0.94** | **0.91** | **0.93** |
+| **Overall Accuracy (Full / Merged)** | **457** | — | — | **0.54 / 0.80** |
+| **Weighted Avg (Full / Merged)** | **457** | **0.55 / 0.80** | **0.54 / 0.80** | **0.53 / 0.80** |
+
 
 <table>
   <tr>
     <td align="center">
-      <img src="figures/01_lclu_confusion_matrix.png" width="420" alt="Full Crop Classes Confusion Matrix">
+      <img src="figures/01_lclu_confusion_matrix.png" width="450" alt="Full Crop Classes Confusion Matrix">
       <br>
       <sub><b>(a)</b> Full Crop Classification (OA = 0.54)</sub>
     </td>
     <td align="center">
-      <img src="figures/02_lclu_confusion_matrix.png" width="420" alt="Merged Cereals Confusion Matrix">
+      <img src="figures/02_lclu_confusion_matrix.png" width="450" alt="Merged Cereals Confusion Matrix">
       <br>
       <sub><b>(b)</b> Merged Cereals Classification (OA = 0.80)</sub>
     </td>
