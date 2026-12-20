@@ -151,4 +151,31 @@ To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-leve
 
 </details>
 
+### 4. Feature Comparison: AlphaEarth Embeddings vs. Sentinel-1/2
+To evaluate the effectiveness of foundation model representations, we compared LCLU classification performance across three input configurations: **AlphaEarth Embeddings only**, **Embeddings + Sentinel-1**, and a traditional multi-sensor baseline (**Sentinel-2 + Sentinel-1**). 
+
+While the **Sentinel-2 + Sentinel-1** baseline achieves slightly higher overall metrics (`weighted F1 = 0.74` vs. `0.70` for *Embeddings only*), **AlphaEarth Embeddings** demonstrate superior spatial coherence and significantly reduced salt-and-pepper noise across urban/artificial areas (*a*), agricultural parcels (*b*), and forest-agriculture transitions (*c*), without requiring complex cloud-masking or multi-temporal compositing pipelines.
+
+<p align="center">
+  <img src="figures/fig4.jpg" width="85%" alt="Classification metrics comparison across feature sets">
+  <br>
+  <sub><b>(a)</b> Precision, Recall, and F1-score comparison across <i>Embeddings only</i>, <i>Embeddings + S1</i>, and <i>S1 + S2</i>.</sub>
+</p>
+
+<p align="center">
+  <img src="figures/fig5.jpg" width="85%" alt="Spatial comparison of classification maps">
+  <br>
+  <sub><b>(b)</b> Visual comparison of predicted LCLU maps across urban (<i>a</i>), agricultural (<i>b</i>), and forested (<i>c</i>) landscapes.</sub>
+</p>
+
+📄 **Related Publication:** For full experimental details, see our paper:  
+Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Sentinel-2 Embeddings for Improved Land Use Mapping*. Springer Nature — 15th Conference on DEpendable Systems, SERvices and Technologies (DESSERT 2025), December 19–21, 2025, Athens, Greece *(in print)* — **[Preprint PDF](preprints/Springer_classification_camera.pdf)**.
+
+
+## 📚 Related Publications
+
+If you use the datasets, code, or geospatial products from this repository in your research, please cite our related publications:
+
+* **Land Cover Classification (LCLU):** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Sentinel-2 Embeddings for Improved Land Use Mapping*. Springer Nature, 15th Conference on DEpendable Systems, SERvices and Technologies (DESSERT 2025), December 19–21, 2025, Athens, Greece *(in print)*. **[Preprint PDF](preprints/Springer_classification_camera.pdf)**
+
 
