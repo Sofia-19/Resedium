@@ -92,7 +92,7 @@ Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated startin
 
 The Saxony-Anhalt LCLU map was validated against an artificially balanced random sample of **457 in-situ agricultural polygons** for **2021**, provided by the Ministry of Agriculture of Saxony-Anhalt (*Ministerium für Wirtschaft, Tourismus, Landwirtschaft und Forsten des Landes Sachsen-Anhalt* / MLU). Because the reference dataset focuses on arable farming, validation was conducted specifically across **crop classes** (excluding non-agricultural land cover).
 
-##### 1. Crop Classification Accuracy (Detailed vs. Merged Cereals)
+#### 1. Crop Classification Accuracy (Detailed vs. Merged Cereals)
 Evaluating all individual crop classes yields an overall accuracy of **0.54** (`weighted F1 = 0.53`), primarily due to spectral and phenological overlap among different cereal species. When individual cereals (*Wheat, Barley, Oats, Rye, Triticale*) are aggregated into a single **Cereals** class, overall accuracy rises to **0.80** (`weighted F1 = 0.80`), demonstrating strong separability among major crop groups (*Rapeseed: F1 = 0.92, Maize: F1 = 0.92, Cereals: F1 = 0.93*).
 
 | Metric | Rapeseed | Maize | Sugar beet | Potato | Sunflower | Forage mix. | Legumes | *Wheat* | *Barley* | *Oats* | *Rye* | *Triticale* | **Cereals** *(Merged)* | **Overall / Weighted** *(Full → Merged)* |
@@ -120,12 +120,12 @@ Evaluating all individual crop classes yields an overall accuracy of **0.54** (`
 
 ---
 
-##### 2. Accuracy by Original Sub-Crop Categories (`code_bez`)
+#### 2. Accuracy by Original Sub-Crop Categories (`code_bez`)
 Disaggregating validation results by the original German agricultural declaration codes (`code_bez`) reveals a clear distinction between **winter** and **summer** cultivars: winter crops (*Winterraps: 100%, Wintergerste: 95%, Winterweichweizen: 90%*) achieve high accuracy, whereas summer cereals (*Sommerweichweizen: 16%, Sommergerste: 10%, Sommertriticale: 6%*) are frequently confused with oats (*Sommerhafer: 90%*).
 
 ![Accuracy by Original Sub-Crop Categories](figures/accuracy_by_crops.png)
 
-##### 3. Within-Polygon Purity & Spatial Consistency
+#### 3. Within-Polygon Purity & Spatial Consistency
 To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-level purity metrics were computed inside each reference polygon. Major crops (*Barley, Rapeseed, Wheat, Maize, Oats, Sugar beet*) exhibit high spatial consistency, with **median polygon purity exceeding 94%–96%** and low internal pixel noise.
 
 ![Distribution of Polygon Purity by Class](figures/01_lclu_polygon_purity.png) 
@@ -134,7 +134,7 @@ To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-leve
 <summary><b>Click to expand within-polygon purity metrics table</b></summary>
 <br>
 
-| Crop Class | Polygons ($n$) | Mean Purity (%) | Median Purity (%) | Mean Noise (%) | Mean Diversity | Mode Agreement (%) |
+| Crop Class | Polygons (n) | Mean Purity (%) | Median Purity (%) | Mean Noise (%) | Mean Diversity | Mode Agreement (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Barley** | 40 | 92.00 | 95.70 | 8.00 | 0.20 | 97.50 |
 | **Rapeseed** | 23 | 91.10 | 96.22 | 8.90 | 0.08 | 95.65 |
@@ -151,7 +151,7 @@ To evaluate spatial homogeneity beyond majority-vote parcel accuracy, pixel-leve
 
 </details>
 
-### 4. Feature Comparison: AlphaEarth Embeddings vs. Sentinel-1/2
+#### 4. Feature Comparison: AlphaEarth Embeddings vs. Sentinel-1/2
 To evaluate the effectiveness of foundation model representations, we compared LCLU classification performance across three input configurations: **AlphaEarth Embeddings only**, **Embeddings + Sentinel-1**, and a traditional multi-sensor baseline (**Sentinel-2 + Sentinel-1**). 
 
 While the **Sentinel-2 + Sentinel-1** baseline achieves slightly higher overall metrics (`weighted F1 = 0.74` vs. `0.70` for *Embeddings only*), **AlphaEarth Embeddings** demonstrate superior spatial coherence and significantly reduced salt-and-pepper noise across urban/artificial areas (*a*), agricultural parcels (*b*), and forest-agriculture transitions (*c*), without requiring complex cloud-masking or multi-temporal compositing pipelines.
@@ -163,7 +163,7 @@ While the **Sentinel-2 + Sentinel-1** baseline achieves slightly higher overall 
 </p>
 
 <p align="center">
-  <img src="figures/fig5.jpg" width="85%" alt="Spatial comparison of classification maps">
+  <img src="figures/fig6.jpg" width="85%" alt="Spatial comparison of classification maps">
   <br>
   <sub><b>(b)</b> Visual comparison of predicted LCLU maps across urban (<i>a</i>), agricultural (<i>b</i>), and forested (<i>c</i>) landscapes.</sub>
 </p>
