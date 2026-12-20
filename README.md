@@ -220,7 +220,38 @@ To capture both instantaneous spectral properties and multi-year disturbance tra
 
 ---
 
-#### Forest Condition Dynamics (2018–2025)
+### Validation
+
+The classification model was evaluated using a random **70:30 train/validation split** across the reference sample dataset ($n = 1,106$ validation points). The classifier achieved an **Overall Accuracy (OA) of 94.67%** and a **Cohen's Kappa coefficient of 0.928**, demonstrating high separability across all forest condition classes and disturbance drivers.
+
+#### 1. Per-Class Accuracy Metrics
+
+| Class | Validation Samples ($n$) | Producer's Accuracy | User's Accuracy *(Consumer's)* |
+| :--- | :---: | :---: | :---: |
+| **Healthy Forest** | 472 | **97.88%** | **98.09%** |
+| **Burned Forest** | 147 | **91.84%** | **97.12%** |
+| **Bareland *(Pest-Induced)*** | 101 | **87.13%** | **95.65%** |
+| **Dead Trees *(Pest-Induced)*** | 41 | **87.80%** | **97.30%** |
+| **Logging / Thinning** | 177 | **94.35%** | **90.76%** |
+| **Recovering Forest** | 168 | **94.64%** | **86.89%** |
+| **Overall Accuracy (OA)** | **1,106** | **94.67%** | — |
+| **Cohen's Kappa** | **1,106** | **0.928** | — |
+
+#### 2. Confusion Matrix
+*(Rows represent reference labels; columns represent predicted classes).*
+
+| Reference \ Predicted | Healthy | Burned | Bareland *(Pest)* | Dead Trees *(Pest)* | Logging / Thinning | Recovering | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Healthy Forest** | **462** | 2 | 0 | 1 | 2 | 5 | **472** |
+| **Burned Forest** | 4 | **135** | 0 | 0 | 7 | 1 | **147** |
+| **Bareland *(Pest-Induced)*** | 2 | 0 | **88** | 0 | 1 | 10 | **101** |
+| **Dead Trees *(Pest-Induced)*** | 1 | 0 | 4 | **36** | 0 | 0 | **41** |
+| **Logging / Thinning** | 0 | 2 | 0 | 0 | **167** | 8 | **177** |
+| **Recovering Forest** | 2 | 0 | 0 | 0 | 7 | **159** | **168** |
+| **Total** | **471** | **139** | **92** | **37** | **184** | **183** | **1,106** |
+
+---
+### Forest Condition Dynamics (2018–2025)
 
 Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturbance recovery trajectory**. Following severe drought and bark beetle outbreaks—which peaked in **2020** for standing deadwood and in **2022** for pest-induced bareland—damaged stands have progressively transitioned into regenerating forest. By **2025**, the **Recovering** class expanded substantially, while active deadwood and bareland areas declined sharply.
 
@@ -252,9 +283,6 @@ Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturb
 | **2025** | 437,050.3 | 128.2 | 3,135.1 | 160.9 | 3,632.6 | 40,506.7 |
 
 </details>
-
-
-
 
 ## 📚 Related Publications
 
