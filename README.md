@@ -172,6 +172,59 @@ While the **Sentinel-2 + Sentinel-1** baseline achieves slightly higher overall 
 Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Sentinel-2 Embeddings for Improved Land Use Mapping*. Springer Nature — 15th Conference on DEpendable Systems, SERvices and Technologies (DESSERT 2025), December 19–21, 2025, Athens, Greece *(in print)* — **[Preprint PDF](preprints/Springer_classification_camera.pdf)**.
 
 
+### 02. Forest State Classification
+**Annual forest condition and disturbance mapping (10 m resolution) | Saxony-Anhalt, Germany | 2018–Present**
+
+<p align="center">
+  <img src="figures/02_forest_state_overview.png" width="50%" alt="Forest State Classification Overview">
+</p>
+
+#### Overview & Methodology
+Annual forest state maps are generated from **2018 onwards** at **10-meter spatial resolution** using **Google AlphaEarth Satellite Embeddings**, **NASA FIRMS** active fire detections, and derived temporal change indicators. Unlike standard binary forest/non-forest masks, this product captures both the **current structural state** of forest stands and the **underlying disturbance drivers** (e.g., bark beetle outbreaks, wildfires, logging, and post-disturbance regeneration).
+
+**Reproducibility & Code Links:**
+* 📦 **[Training Dataset (Saxony-Anhalt Samples)](datasets/forest_state_classification/Sample_dam_forest_with_cos_sim_SachsenAnhalt.csv)**
+* 🛠️ **[Training Data Collection Script](gee_scripts/forest_state_classification_collect_data.js)**
+* 💻 **[Forest State Mapping Script (GEE)](gee_scripts/forest_state_classification.js)**
+
+---
+
+#### Classification Scheme & Training Sample Distribution
+Training data were collected via visual interpretation of **Sentinel-2** summer imagery (**2020** and **2025**) across Saxony-Anhalt and augmented with additional samples from Ukraine (**2025**) to ensure robust representation of fire-affected and harvested stands.
+
+| Map Class ID | Model Index (`ID - 1`) | Class Name | Description / Disturbance Driver | Saxony-Anhalt ($n$) | Ukraine ($n$) | Total ($n$) |
+| :---: | :---: | :--- | :--- | :---: | :---: | :---: |
+| **1** | `0` | **Healthy Forest** | Undisturbed, dense forest canopy | 506 *(480 in 2020; 26 in 2025)* | 1,100 | **1,606** |
+| **2** | `1` | **Burned Forest** | Stands damaged or killed by wildfires | — | 433 | **433** |
+| **3** | `2` | **Bare Ground (Pest-Induced)** | Exposed soil resulting from bark beetle infestations and salvage clearing | 282 *(177 in 2020; 105 in 2025)* | — | **282** |
+| **4** | `3` | **Deadwood / Standing Dead Trees** | Snags and dead standing timber caused by insect outbreaks and drought | 172 *(2020)* | — | **172** |
+| **5** | `4` | **Logging / Thinning** | Forest areas cleared via timber harvesting or silvicultural thinning | — | 443 | **443** |
+| **7** | `6` | **Regenerating Forest / Woodland** | Young regrowth, shrubland, and sparse woodland recovering after disturbance | 200 *(2025)* | 418 | **618** |
+
+*(Note: Map class ID `6` is reserved/unused in the current legend; the Ukrainian reference samples are directly accessible as an Earth Engine asset within the mapping script).*
+
+---
+
+#### Input Features & Temporal Indicators
+To capture both instantaneous spectral properties and multi-year disturbance trajectories, the classifier uses **70 input features** combining current-year embeddings with temporal distance and fire-history metrics referenced against a **2017 baseline**:
+
+| Variable Name | Feature Title | Description |
+| :--- | :--- | :--- |
+| `A00`–`A63` | **AlphaEarth Embeddings** | 64-dimensional satellite embedding vector representing the current target year. |
+| `Dbase` | **Baseline Cosine Distance** | Cosine distance between the current year's embedding and the 2017 baseline embedding. |
+| `Delta_D` | **Annual Cosine Distance Change** | Year-over-year change in cosine distance compared to the preceding year. |
+| `max_change` | **Maximum Cumulative Spectral Change** | Maximum cosine distance relative to 2017 recorded from the baseline up to the current year. |
+| `years_since_max` | **Years Since Maximum Change** | Number of years elapsed since the peak cosine distance (`max_change`) was observed. |
+| `fire_history` | **Historical Fire Intensity** | Maximum brightness temperature (`FIRMS T21`) recorded between 2017 and the current year. |
+| `years_since_fire` | **Years Since Last Fire** | Number of years elapsed since the last detected fire event (`-1` indicates no fire recorded). |
+
+---
+
+#### Forest Condition Dynamics (2018–Present)
+*(Тут вставимо графік змін площ і табличку по роках)*
+
+
+
 ## 📚 Related Publications
 
 If you use the datasets, code, or geospatial products from this repository in your research, please cite our related publications:
