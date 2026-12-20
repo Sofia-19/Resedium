@@ -1,5 +1,4 @@
 //https://code.earthengine.google.com/fa1b4c96a58a7c258898dad4be68c9d2
-
 var roi = ee.FeatureCollection('WM/geoLab/geoBoundaries/600/ADM1')
   .filter(ee.Filter.eq('shapeName', 'Sachsen-Anhalt'));
 
@@ -348,24 +347,21 @@ var stack25 = makeStack(2025, emb25, Dbase_25, temporal25);
 var features_ukr = ee.FeatureCollection("projects/forest-damage-2/assets/Sample_ukr_with_Q")
 
 features_ukr = features_ukr.map(function(feature) {
-
-  var damaged = ee.Number(feature.get('Damaged'));
-
-  var newDamaged = ee.Algorithms.If(
-    damaged.eq(2),
-    4,
-    ee.Algorithms.If(
-      damaged.eq(3),
-      6,
-      damaged
-    )
-  );
-
-  return feature.set('Damaged', newDamaged);
-});
+    var damaged = ee.Number(feature.get('Damaged'));
+    var newDamaged = ee.Algorithms.If(
+        damaged.eq(2),
+        4,//logged
+        ee.Algorithms.If(
+          damaged.eq(3),
+          6,//recovering
+          damaged
+        )
+      );
+      return feature.set('Damaged', newDamaged);
+    });
 
 
-var features_de = ee.FeatureCollection("projects/forest-damage-2/assets/Sample_Anhalt_with_Q")//.filter(ee.Filter.neq("Damaged",5))
+var features_de = ee.FeatureCollection("projects/forest-damage-2/assets/Sample_dam_forest_with_cos_sim_SachsenAnhalt")//.filter(ee.Filter.neq("Damaged",5))
 
 
 
@@ -389,8 +385,6 @@ var predictors =  [
     "years_since_fire"
 ];
 var target = 'Damaged'
-
-
 
 var features = features_de.merge(features_ukr)
 
@@ -431,20 +425,14 @@ function addModelMaps(stack, year) {
       image: map_base
         .clip(roi)
         .toByte(),
-
       description: 'ForestState_SachsenAnhalt_' + year,
-
       folder: 'ForestState_Classification_SachsenAnhalt_'+year,
-
       fileNamePrefix:
         'ForestState_SachsenAnhalt_' + year,
       region: roi,
-
       scale: 10,
-
       maxPixels: 1e9,
       skipEmptyTiles: true, 
-
       fileFormat: 'GeoTIFF',
       crs: "EPSG:25832",
         formatOptions:{
