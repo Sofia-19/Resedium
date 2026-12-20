@@ -176,10 +176,10 @@ Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Senti
 **Annual forest condition and disturbance mapping (10 m resolution) | Saxony-Anhalt, Germany | 2018–Present**
 
 <p align="center">
-  <img src="figures/02_forest_state_overview.png" width="50%" alt="Forest State Classification Overview">
+  <img src="figures/forest_state_overview.png" width="50%" alt="Forest State Classification Overview">
 </p>
 
-#### Overview & Methodology
+### Overview & Methodology
 Annual forest state maps are generated from **2018 onwards** at **10-meter spatial resolution** using **Google AlphaEarth Satellite Embeddings**, **NASA FIRMS** active fire detections, and derived temporal change indicators. Unlike standard binary forest/non-forest masks, this product captures both the **current structural state** of forest stands and the **underlying disturbance drivers** (e.g., bark beetle outbreaks, wildfires, logging, and post-disturbance regeneration).
 
 **Reproducibility & Code Links:**
@@ -189,7 +189,7 @@ Annual forest state maps are generated from **2018 onwards** at **10-meter spati
 
 ---
 
-#### Classification Scheme & Training Sample Distribution
+### Classification Scheme & Training Sample Distribution
 Training data were collected via visual interpretation of **Sentinel-2** summer imagery (**2020** and **2025**) across Saxony-Anhalt and augmented with additional samples from Ukraine (**2025**) to ensure robust representation of fire-affected and harvested stands.
 
 | Map Class ID | Model Index (`ID - 1`) | Class Name | Description / Disturbance Driver | Saxony-Anhalt ($n$) | Ukraine ($n$) | Total ($n$) |
@@ -205,7 +205,7 @@ Training data were collected via visual interpretation of **Sentinel-2** summer 
 
 ---
 
-#### Input Features & Temporal Indicators
+### Input Features & Temporal Indicators
 To capture both instantaneous spectral properties and multi-year disturbance trajectories, the classifier uses **70 input features** combining current-year embeddings with temporal distance and fire-history metrics referenced against a **2017 baseline**:
 
 | Variable Name | Feature Title | Description |
@@ -220,7 +220,7 @@ To capture both instantaneous spectral properties and multi-year disturbance tra
 
 ---
 
-#### Forest Condition Dynamics (2018–Present)
+### Forest Condition Dynamics (2018–Present)
 *(Тут вставимо графік змін площ і табличку по роках)*
 
 
