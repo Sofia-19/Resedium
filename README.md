@@ -65,7 +65,7 @@ Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated startin
 **Reproducibility & Code Links:**
 * 📦 **[Training & Reference Dataset](datasets/land_cover_classification/train_samples)**
 * 🛠️ **[Training Data Preparation Notebook](notebooks/01_prepare_lclu_samples.ipynb)**
-* 🌍 **[Alternative LCLU Classification Script (GEE Code Editor)](gee_scripts/01_land_cover/lclu_classification.js)
+* 🌍 **[Alternative LCLU Classification Script (GEE Code Editor)](gee_scripts/lclu_classification.js)**
 * 💻 **[LCLU Classification & Post-Processing Notebook](notebooks/02_lclu_classification_residium.ipynb)**
 * 📊 **[In-Situ Validation & Accuracy Assessment Notebook](notebooks/validate_lclu_insitu_2021.ipynb)**
 
