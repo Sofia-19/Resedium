@@ -26,8 +26,9 @@ ReSeDiUm/
 ├── datasets/          # Reference samples, validation tables, and links to full-resolution GeoTIFFs
 ├── gee_scripts/       # Google Earth Engine scripts for feature extraction and classification
 ├── notebooks/         # Jupyter notebooks for model training, spatial analysis, and validation
-├── library/           # Custom Python library bridging GEE and local geospatial workflows
+<!--├── library/-->           # Custom Python library bridging GEE and local geospatial workflows
 ├── figures/           # Overview maps, workflow diagrams, and validation plots
+├── products/          # Geospatial maps developed 
 └── README.md          # Complete project documentation and product catalogue
 ```
 
@@ -39,7 +40,7 @@ ReSeDiUm/
   - [02. Forest State Classification](#02-forest-state-classification)
   - [03. Rapid Forest Damage Detection](#03-rapid-forest-damage-detection)
   - [04. Aboveground Biomass Mapping](#04-aboveground-biomass-mapping)
-  - [05. Agent-Based Framework for Biomass Scenario Forecasting](#05-agent-based-framework-for-biomass-scenario-forecasting)
+ <!-- - [05. Agent-Based Framework for Biomass Scenario Forecasting](#05-agent-based-framework-for-biomass-scenario-forecasting) -->
 - [ReSeDiUm Processing Library](#resedium-processing-library)
 - [Technology Stack](#technology-stack)
 - [Data, Code & Reproducibility](#data-code--reproducibility)
@@ -65,9 +66,9 @@ Annual Land Cover / Land Use (LCLU) maps for Saxony-Anhalt are generated startin
 **Reproducibility & Code Links:**
 * 📦 **[Training & Reference Dataset](datasets/land_cover_classification/train_samples)**
 * 🛠️ **[Training Data Preparation Notebook](notebooks/01_prepare_lclu_samples.ipynb)**
-* 🌍 **[Alternative LCLU Classification Script (GEE Code Editor)](gee_scripts/lclu_classification.js)**
+* 🌍 **[Alternative LCLU Classification Script (GEE Code Editor)](gee_scripts/01_lclu_classification/lclu_classification.js)**
 * 💻 **[LCLU Classification & Post-Processing Notebook](notebooks/02_lclu_classification_residium.ipynb)**
-* 📊 **[In-Situ Validation & Accuracy Assessment Notebook](notebooks/validate_lclu_insitu_2021.ipynb)**
+* 📊 **[In-Situ Validation & Accuracy Assessment Notebook](notebooks/03_validate_lclu_insitu_2021.ipynb)**
 
 ---
 
@@ -184,8 +185,8 @@ Annual forest state maps are generated from **2018 onwards** at **10-meter spati
 
 **Reproducibility & Code Links:**
 * 📦 **[Training Dataset (Saxony-Anhalt Samples)](datasets/forest_state_classification/Sample_dam_forest_with_cos_sim_SachsenAnhalt.csv)**
-* 🛠️ **[Training Data Collection Script](gee_scripts/forest_state_classification_collect_data.js)**
-* 💻 **[Forest State Mapping Script (GEE)](gee_scripts/forest_state_classification.js)**
+* 🛠️ **[Training Data Collection Script](gee_scripts/02_forest_state/forest_state_classification_collect_data.js)**
+* 💻 **[Forest State Mapping Script (GEE)](gee_scripts/02_forest_state/forest_state_classification.js)**
 
 ---
 
@@ -308,7 +309,7 @@ Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturb
 This product provides a fast, lightweight workflow for **rapid preliminary assessment of forest damage and disease** using spectral anomaly analysis on **Sentinel-2** multispectral imagery. Demonstrated over the **Harz Mountains**, the method identifies acute canopy degradation by detecting pixels that deviate significantly from local healthy forest baselines—requiring no complex supervised model training.
 
 **Reproducibility & Code Links:**
-* 🌍 **[Rapid Forest Damage Detection Script (GEE)](gee_scripts/rapid_forest_damage_detection.js)**
+* 🌍 **[Rapid Forest Damage Detection Script (GEE)](gee_scripts/03_rapid_forest_damage_detection/rapid_forest_damage_detection.js)**
 
 ---
 
@@ -355,11 +356,45 @@ $$\text{Forest}_{\text{damage}} = \prod_{i} \text{Anomaly}_i$$
 📄 **Related Publication:** For full experimental details, see our paper:  
 Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025. http://dx.doi.org/10.25673/119219
 
+### 04. Aboveground Biomass Mapping
+**Annual aboveground biomass density (AGBD) mapping (25 m resolution) | Saxony-Anhalt, Germany | 2018–2025**
+
+<p align="center">
+  <img src="figures/AGBD.png" width="90%" alt="Total Aboveground Biomass trajectory and spatial AGBD change (2018–2025)">
+  <br>
+  <sub>Total forest aboveground biomass trajectory in Saxony-Anhalt (left) and spatial AGBD comparison between 2018 and 2025 highlighting severe biomass loss in the Harz region (right).</sub>
+</p>
+
+### Overview & Methodology
+Annual wall-to-wall maps of forest **Aboveground Biomass Density (AGBD, $\text{Mg/ha}$)** are generated for **2018–2025** at **25-meter spatial resolution** by combining spaceborne LiDAR measurements from **NASA GEDI** with **Google AlphaEarth Satellite Embeddings**.
+
+* **Reference Data Collection:** High-quality GEDI L4A biomass footprints were collected across **2020–2024** spanning three adjacent German federal states—**Lower Saxony (*Niedersachsen*)**, **Saxony-Anhalt (*Sachsen-Anhalt*)**, and **Thuringia (*Thüringen*)**—to capture diverse forest structures and elevation gradients.
+* **Model Training & Inference:** The regression model was trained on multi-year AlphaEarth embeddings using GEDI observations from **2020–2023**, partitioned into **5,985 training samples** and **1,999 testing samples** (~75:25 split), while **2024** observations were held out for independent temporal validation. The trained model was applied wall-to-wall across **2018–2025**, revealing a net loss of approximately **8.56 Mt** of forest biomass in Saxony-Anhalt (driven primarily by drought and bark beetle disturbances between 2018 and 2022, followed by gradual stabilization).
+
+**Reproducibility & Code Links:**
+* 🌍 **[GEDI Reference Data Collection Script (GEE)](gee_scripts/04_aboveground_biomass/01_collect_gedi_samples.js)** *(заміни на точний шлях)*
+* 💻 **[AGBD Model Training & Mapping Script (GEE)](gee_scripts/04_aboveground_biomass/02_train_and_map_agbd.js)** *(заміни на точний шлях)*
+
+---
+
+### Validation
+Model generalization across unseen years was evaluated against the independent **2024 GEDI hold-out dataset**:
+
+* **Validation RMSE:** `43.35 Mg/ha`
+* **Coefficient of Determination ($R^2$):** `0.69`
+
+<p align="center">
+  <img src="figures/agbd_validation_scatter.png" width="55%" alt="GEDI vs Predicted AGBD Validation Scatter Plot">
+  <br>
+  <sub>Validation scatter plot comparing GEDI reference AGBD against model-predicted AGBD for the 2024 hold-out dataset ($R^2 = 0.69$, $\text{RMSE} = 43.35\text{ Mg/ha}$).</sub>
+</p>
+
 
 ## 📚 Related Publications
 
 If you use the datasets, code, or geospatial products from this repository in your research, please cite our related publications:
 
 * **Land Cover Classification (LCLU):** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Sentinel-2 Embeddings for Improved Land Use Mapping*. Springer Nature, 15th Conference on DEpendable Systems, SERvices and Technologies (DESSERT 2025), December 19–21, 2025, Athens, Greece *(in print)*. **[Preprint PDF](preprints/Springer_classification_camera.pdf)**
+* **Forest Damage Detection:** Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025. http://dx.doi.org/10.25673/119219
 
 
