@@ -222,7 +222,10 @@ To capture both instantaneous spectral properties and multi-year disturbance tra
 
 ### Validation
 
-The classification model was evaluated using a random **70:30 train/validation split** across the reference sample dataset ($n = 1,106$ validation points). The classifier achieved an **Overall Accuracy (OA) of 94.67%** and a **Cohen's Kappa coefficient of 0.928**, demonstrating high separability across all forest condition classes and disturbance drivers.
+The classification model was evaluated using a random **70:30 train/validation split** across the reference sample dataset ($n = 1,106$ validation points).
+
+* **Overall Accuracy (OA):** `94.67%`
+* **Cohen's Kappa:** `0.928`
 
 #### 1. Per-Class Accuracy Metrics
 
@@ -234,10 +237,8 @@ The classification model was evaluated using a random **70:30 train/validation s
 | **Dead Trees *(Pest-Induced)*** | 41 | **87.80%** | **97.30%** |
 | **Logging / Thinning** | 177 | **94.35%** | **90.76%** |
 | **Recovering Forest** | 168 | **94.64%** | **86.89%** |
-| **Overall Accuracy (OA)** | **1,106** | **94.67%** | — |
-| **Cohen's Kappa** | **1,106** | **0.928** | — |
 
-#### 2. Confusion Matrix
+#### 2. Validation Confusion Matrix
 *(Rows represent reference labels; columns represent predicted classes).*
 
 | Reference \ Predicted | Healthy | Burned | Bareland *(Pest)* | Dead Trees *(Pest)* | Logging / Thinning | Recovering | Total |
@@ -283,6 +284,77 @@ Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturb
 | **2025** | 437,050.3 | 128.2 | 3,135.1 | 160.9 | 3,632.6 | 40,506.7 |
 
 </details>
+
+### 03. Rapid Forest Damage Detection
+**Near-real-time spectral anomaly monitoring | Case study in Harz Mountains, Germany | 2020–2024**
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="35%">
+      <img src="figures/rapid_forest_damage_airbus.png" width="280" alt="Airbus reference image and detected forest damage mask">
+      <br>
+      <sub><b>(a–b)</b> High-resolution Airbus imagery (04.06.2023) vs. detected damage mask.</sub>
+    </td>
+    <td align="center" valign="middle" width="65%">
+      <img src="figures/rapid_forest_damage_detection_harz.png" width="540" alt="Detected damaged forests in the Harz Mountains, 2020–2024">
+      <br>
+      <sub><b>(c)</b> Multi-year detected damaged forests across the Harz Mountains (2020–2024).</sub>
+    </td>
+  </tr>
+</table>
+
+
+### Overview & Methodology
+This product provides a fast, lightweight workflow for **rapid preliminary assessment of forest damage and disease** using spectral anomaly analysis on **Sentinel-2** multispectral imagery. Demonstrated over the **Harz Mountains**, the method identifies acute canopy degradation by detecting pixels that deviate significantly from local healthy forest baselines—requiring no complex supervised model training.
+
+**Reproducibility & Code Links:**
+* 🌍 **[Rapid Forest Damage Detection Script (GEE)](gee_scripts/rapid_forest_damage_detection.js)**
+
+---
+
+#### 1. Spectral Sensitivity Analysis
+To identify the most informative Sentinel-2 features, we compared mean reflectance values and vegetation indices between healthy ($\text{Mean}_h$) and damaged ($\text{Mean}_d$) forest reference pixels (identified via high-resolution Google Earth Pro imagery from June 26, 2023) using relative difference:
+
+$$\text{RelDiff} = \frac{\text{Mean}_h - \text{Mean}_d}{\text{Mean}_h}$$
+
+* **Spectral Bands:** Bands **B5** (Red Edge 1, `-49.7%` difference) and **B3** (Green, `-40.0%` difference) showed the highest sensitivity and sharpest visual separability between healthy and degrading canopies.
+* **Vegetation Indices:** Although **GCI** (`47.0%`) and **PSSRa** (`21.4%`) exhibited notable numerical differences, visual inspection revealed lower spatial separability compared to raw spectral bands. Consequently, the detection pipeline focuses exclusively on **Bands B3 and B5**.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="figures/band_hist.png" width="420" alt="Sentinel-2 Spectral Band Sensitivity">
+      <br>
+      <sub><b>(a)</b> Mean reflectance and relative difference across Sentinel-2 spectral bands (B3 and B5 highlighted).</sub>
+    </td>
+    <td align="center">
+      <img src="figures/index_hist.png" width="420" alt="Vegetation Index Sensitivity">
+      <br>
+      <sub><b>(b)</b> Mean values and relative difference across tested vegetation indices (NDVI, NDMI, GCI, PSSRa).</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+#### 2. Anomaly Detection Workflow
+Once sensitive bands are selected, forest damage mapping proceeds in four automated steps within Google Earth Engine:
+
+1. **Defining Reference Areas:** Randomly sample $n$ reference points within undisturbed, healthy forest stands to establish local baseline spectral characteristics.
+2. **Sampling & Averaging:** Extract pixel values at the reference points and compute the mean healthy baseline reflectance ($V_{h_i}$) for each target band $i \in \{\text{B3}, \text{B5}\}$.
+3. **Detecting Anomalous Pixels:** Flag individual pixels ($V_{p_i}$) whose reflectance deviates from the healthy forest baseline by more than a threshold coefficient $k = 10\%$ ($0.10$):
+
+$$\text{Anomaly}_i = \begin{cases} 1, & \text{if } |V_{p_i} - V_{h_i}| > k \cdot V_{h_i} \\ 0, & \text{otherwise} \end{cases}$$
+
+4. **Combining Multi-Band Anomalies:** To suppress false positives, intersect the binary anomaly masks across both sensitive bands so that only pixels exceeding the threshold in **B3 and B5 simultaneously** are classified as damaged forest:
+
+$$\text{Forest}_{\text{damage}} = \prod_{i} \text{Anomaly}_i$$
+
+---
+
+📄 **Related Publication:** For full experimental details, see our paper:  
+Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025.
+
 
 ## 📚 Related Publications
 
