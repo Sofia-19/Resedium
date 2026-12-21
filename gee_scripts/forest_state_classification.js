@@ -395,6 +395,48 @@ features=features.map(function(feature) {
   );
 });
 
+// ---------Validation------------//
+
+var classNames = ["Healthy", "Burned", "Bareland (pest- induced)", "Dead trees (pest- induced)", "Logging/ Thinning", "Recovering"]
+
+features = features.randomColumn("random")
+var train = features.filter(ee.Filter.lte("random",0.7))
+var validation = features.filter(ee.Filter.gt("random",0.7))
+
+Map.addLayer(validation)
+
+print('Train by classes:', train.aggregate_histogram(target));
+print('Validation by classes:', validation.aggregate_histogram(target));
+
+
+var model_for_val = ee.Classifier.smileRandomForest(100).train({
+  features: train,
+  classProperty: target,
+  inputProperties: predictors
+});
+
+var validated = validation.classify(model_for_val);
+var valMatrix = validated.errorMatrix(target, 'classification',[1,2,3,4,5,7]);
+print('Val matrix:', valMatrix);
+print('Val OA:', valMatrix.accuracy());
+print('Val Kappa:', valMatrix.kappa());
+print('Producers accuracy:', valMatrix.producersAccuracy());
+print('Consumers accuracy:', valMatrix.consumersAccuracy());
+
+var chart = ui.Chart.array.values({
+  array: valMatrix.array(),
+  axis: 0,
+  xLabels: classNames // Predicted
+})
+.setSeriesNames(classNames) // (Actual
+.setChartType('Table')
+.setOptions({
+  title: 'Confusion Matrix (Rows: Actual, Cols: Predicted)'
+});
+
+print(chart)
+
+//-----------------------------//
 
 // Train model
 var model = ee.Classifier.smileRandomForest(100).train({
