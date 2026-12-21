@@ -386,9 +386,8 @@ Annual wall-to-wall maps of forest **Aboveground Biomass Density (AGBD, $\text{M
 * **Model Training & Inference:** The regression model was trained on multi-year AlphaEarth embeddings using GEDI observations from **2020–2023**, partitioned into **5,985 training samples** and **1,999 testing samples** (~75:25 split), while **2024** observations were held out for independent temporal validation. The trained model was applied wall-to-wall across **2018–2025**, revealing a net loss of approximately **8.56 Mt** of forest biomass in Saxony-Anhalt (driven primarily by drought and bark beetle disturbances between 2018 and 2022, followed by gradual stabilization).
 
 **Reproducibility & Code Links:**
-* 🌍 **[GEDI Reference Data Collection Script (GEE)](gee_scripts/04_aboveground_biomass/01_collect_gedi_samples.js)** *(заміни на точний шлях)*
-* 💻 **[AGBD Model Training & Mapping Script (GEE)](gee_scripts/04_aboveground_biomass/02_train_and_map_agbd.js)** *(заміни на точний шлях)*
-
+* 🌍 **[GEDI Reference Data Collection Script (GEE)](gee_scripts/04_aboveground_biomass/01_collect_gedi_samples.js)**
+* 💻 **[AGBD Model Training & Mapping Script (GEE)](gee_scripts/04_aboveground_biomass/02_train_and_map_agbd.js)**
 ---
 
 ### Validation
@@ -409,8 +408,8 @@ Model generalization across unseen years was evaluated against the independent *
 If you use the datasets, code, or geospatial products from this repository in your research, please cite our related publications:
 
 * **Land Cover Classification (LCLU):** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Sentinel-2 Embeddings for Improved Land Use Mapping*. Springer Nature, 15th Conference on DEpendable Systems, SERvices and Technologies (DESSERT 2025), December 19–21, 2025, Athens, Greece *(in print)*. **[Preprint PDF](preprints/Springer_classification_camera.pdf)**
-* **Rapid Forest Damage Detection:** Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025. https://doi.org
-* **Forest Disturbance & Protected Areas Analysis:** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Satellite-Based Analysis of Forest Damage in Ukraine’s Protected Areas*. 2025 IEEE 13th International Conference on Intelligent Data Acquisition and Advanced Computing Systems: Technology and Applications (IDAACS), Gliwice, Poland, pp. 56–60. https://doi.org
+* **Rapid Forest Damage Detection:** Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025 .http://dx.doi.org/10.25673/119219
+* **Forest Disturbance & Protected Areas Analysis:** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Satellite-Based Analysis of Forest Damage in Ukraine’s Protected Areas*. 2025 IEEE 13th International Conference on Intelligent Data Acquisition and Advanced Computing Systems: Technology and Applications (IDAACS), Gliwice, Poland, pp. 56–60. https://doi.org/10.1109/IDAACS68557.2025.11322406
 * **AGBD Recovery & Multi-Agent Modeling:** Drozd, S., Kussul, N., Shelestov, A., & Skakun, S. (2027). *Multi-Agent Explainable AI Framework for Forest Disturbance Analysis and Biomass Recovery Modeling*. In: Nalepa, J., et al. Explainable AI in Space (EASi 2026), Communications in Computer and Information Science, vol. 3107, Springer, Cham. https://doi.org/10.1007/978-3-032-36806-5_5
 
 > *Note on Funding & Acknowledgments: Several of the publications listed above were conducted in collaboration with and supported by additional research grants and initiatives alongside ReSeDiUm. Please refer to the **Acknowledgments** section within each individual publication for complete funding details.*
