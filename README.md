@@ -384,7 +384,7 @@ Model generalization across unseen years was evaluated against the independent *
 * **Coefficient of Determination ($R^2$):** `0.69`
 
 <p align="center">
-  <img src="figures/agbd_validation_scatter.png" width="55%" alt="GEDI vs Predicted AGBD Validation Scatter Plot">
+  <img src="figures/agbd_validation_scatter.png" width="100%" alt="GEDI vs Predicted AGBD Validation Scatter Plot">
   <br>
   <sub>Validation scatter plot comparing GEDI reference AGBD against model-predicted AGBD for the 2024 hold-out dataset ($R^2 = 0.69$, $\text{RMSE} = 43.35\text{ Mg/ha}$).</sub>
 </p>
