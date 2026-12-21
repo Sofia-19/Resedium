@@ -26,7 +26,6 @@ ReSeDiUm/
 ├── datasets/          # Reference samples, validation tables, and links to full-resolution GeoTIFFs
 ├── gee_scripts/       # Google Earth Engine scripts for feature extraction and classification
 ├── notebooks/         # Jupyter notebooks for model training, spatial analysis, and validation
-<!--├── library/-->           # Custom Python library bridging GEE and local geospatial workflows
 ├── figures/           # Overview maps, workflow diagrams, and validation plots
 ├── products/          # Geospatial maps developed 
 └── README.md          # Complete project documentation and product catalogue
