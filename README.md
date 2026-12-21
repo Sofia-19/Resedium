@@ -290,13 +290,13 @@ Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturb
 
 <table>
   <tr>
-    <td align="center" valign="middle" width="35%">
+    <td align="center" valign="middle" width="30%">
       <img src="figures/rapid_forest_damage_airbus.png" width="200" alt="Airbus reference image and detected forest damage mask">
       <br>
       <sub><b>(a–b)</b> High-resolution Airbus imagery (04.06.2023) vs. detected damage mask.</sub>
     </td>
-    <td align="center" valign="middle" width="65%">
-      <img src="figures/rapid_forest_damage_detection_harz.png" width="540" alt="Detected damaged forests in the Harz Mountains, 2020–2024">
+    <td align="center" valign="middle" width="70%">
+      <img src="figures/rapid_forest_damage_detection_harz.png" width="640" alt="Detected damaged forests in the Harz Mountains, 2020–2024">
       <br>
       <sub><b>(c)</b> Multi-year detected damaged forests across the Harz Mountains (2020–2024).</sub>
     </td>
@@ -353,7 +353,7 @@ $$\text{Forest}_{\text{damage}} = \prod_{i} \text{Anomaly}_i$$
 ---
 
 📄 **Related Publication:** For full experimental details, see our paper:  
-Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025.
+Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025. http://dx.doi.org/10.25673/119219
 
 
 ## 📚 Related Publications
