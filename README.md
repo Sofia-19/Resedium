@@ -35,17 +35,31 @@ ReSeDiUm/
 ---
 
 ## 📑 Table of Contents
+- [Data, Code & Reproducibility](#data-code--reproducibility)
 - [Geospatial Products](#geospatial-products)
   - [01. Land Cover Classification (LCLU)](#01-land-cover-classification-lclu)
   - [02. Forest State Classification](#02-forest-state-classification)
   - [03. Rapid Forest Damage Detection](#03-rapid-forest-damage-detection)
   - [04. Aboveground Biomass Mapping](#04-aboveground-biomass-mapping)
- <!-- - [05. Agent-Based Framework for Biomass Scenario Forecasting](#05-agent-based-framework-for-biomass-scenario-forecasting) -->
+  <!-- - [05. Agent-Based Framework for Biomass Scenario Forecasting](#05-agent-based-framework-for-biomass-scenario-forecasting) -->
 - [ReSeDiUm Processing Library](#resedium-processing-library)
 - [Technology Stack](#technology-stack)
-- [Data, Code & Reproducibility](#data-code--reproducibility)
+- [Related Publications](#related-publications)
 
----
+## 📊 Data, Code & Reproducibility
+
+To ensure full transparency and reproducibility, all workflows in this repository are organized into modular components connecting cloud-based Earth Observation processing with local Python analysis:
+
+* **Reference & Validation Datasets (`datasets/`):** Contains training polygons, ground-truth reference samples, and validation accuracy tables in vector/tabular formats (`.geojson`, `.gpkg`, `.csv`).
+* **Google Earth Engine Scripts (`gee_scripts/`):** Ready-to-run JavaScript scripts for the GEE Code Editor covering feature extraction (AlphaEarth embeddings, Sentinel-2, GEDI, FIRMS), anomaly detection, and large-scale spatial inference.
+* **Jupyter Notebooks (`notebooks/`):** End-to-end Python workflows for reference data preparation, model training, post-processing, and statistical accuracy assessment.
+<!--* **Custom Processing Library (`library/`):** A reusable Python package (`resedium`) bridging GEE exports with local raster/vector operations (e.g., spatial majority filtering, polygon purity metrics).-->
+
+<!--### Quick Start
+1. **Local Python Environment:** Clone the repository and install dependencies (`pip install -r requirements.txt`), then authenticate your Google Earth Engine account (`earthengine authenticate`).
+2. **Cloud Execution (GEE):** Open any script from `gee_scripts/` in the [Google Earth Engine Code Editor](https://google.com)—all public datasets and shared reference assets are pre-linked within the scripts.
+-->
+
 
 ## 🛰️ Geospatial Products
 
@@ -395,6 +409,11 @@ Model generalization across unseen years was evaluated against the independent *
 If you use the datasets, code, or geospatial products from this repository in your research, please cite our related publications:
 
 * **Land Cover Classification (LCLU):** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Assessing the Potential of Sentinel-2 Embeddings for Improved Land Use Mapping*. Springer Nature, 15th Conference on DEpendable Systems, SERvices and Technologies (DESSERT 2025), December 19–21, 2025, Athens, Greece *(in print)*. **[Preprint PDF](preprints/Springer_classification_camera.pdf)**
-* **Forest Damage Detection:** Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025. http://dx.doi.org/10.25673/119219
+* **Rapid Forest Damage Detection:** Drozd, S., Kussul, N., & Yailymova, H. (2025). *A Novel Approach for Rapid Detection of Forest Degradation and Diseases Through Anomaly Analysis of Sentinel-2 Spectral Data*. Proceedings of the 13th International Conference on Applied Innovations in IT (ICAIIT), April 2025. https://doi.org
+* **Forest Disturbance & Protected Areas Analysis:** Drozd, S., Kussul, N., & Shelestov, A. (2025). *Satellite-Based Analysis of Forest Damage in Ukraine’s Protected Areas*. 2025 IEEE 13th International Conference on Intelligent Data Acquisition and Advanced Computing Systems: Technology and Applications (IDAACS), Gliwice, Poland, pp. 56–60. https://doi.org
+* **AGBD Recovery & Multi-Agent Modeling:** Drozd, S., Kussul, N., Shelestov, A., & Skakun, S. (2027). *Multi-Agent Explainable AI Framework for Forest Disturbance Analysis and Biomass Recovery Modeling*. In: Nalepa, J., et al. Explainable AI in Space (EASi 2026), Communications in Computer and Information Science, vol. 3107, Springer, Cham. https://doi.org/10.1007/978-3-032-36806-5_5
+
+> *Note on Funding & Acknowledgments: Several of the publications listed above were conducted in collaboration with and supported by additional research grants and initiatives alongside ReSeDiUm. Please refer to the **Acknowledgments** section within each individual publication for complete funding details.*
+
 
 
