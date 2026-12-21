@@ -41,7 +41,7 @@ ReSeDiUm/
   - [03. Rapid Forest Damage Detection](#03-rapid-forest-damage-detection)
   - [04. Aboveground Biomass Mapping](#04-aboveground-biomass-mapping)
   <!-- - [05. Agent-Based Framework for Biomass Scenario Forecasting](#05-agent-based-framework-for-biomass-scenario-forecasting) -->
-- [ReSeDiUm Processing Library](#resedium-processing-library)
+  <!-- - [ReSeDiUm Processing Library](#resedium-processing-library) -->
 - [Technology Stack](#technology-stack)
 - [Related Publications](#related-publications)
 
