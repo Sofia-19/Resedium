@@ -291,7 +291,7 @@ Multi-year area statistics across Saxony-Anhalt reveal a distinct **post-disturb
 <table>
   <tr>
     <td align="center" valign="middle" width="35%">
-      <img src="figures/rapid_forest_damage_airbus.png" width="280" alt="Airbus reference image and detected forest damage mask">
+      <img src="figures/rapid_forest_damage_airbus.png" width="200" alt="Airbus reference image and detected forest damage mask">
       <br>
       <sub><b>(a–b)</b> High-resolution Airbus imagery (04.06.2023) vs. detected damage mask.</sub>
     </td>
@@ -323,7 +323,7 @@ $$\text{RelDiff} = \frac{\text{Mean}_h - \text{Mean}_d}{\text{Mean}_h}$$
 <table>
   <tr>
     <td align="center">
-      <img src="figures/band_hist.png" width="420" alt="Sentinel-2 Spectral Band Sensitivity">
+      <img src="figures/bands_hist.png" width="420" alt="Sentinel-2 Spectral Band Sensitivity">
       <br>
       <sub><b>(a)</b> Mean reflectance and relative difference across Sentinel-2 spectral bands (B3 and B5 highlighted).</sub>
     </td>
