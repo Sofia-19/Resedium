@@ -40,7 +40,7 @@ ReSeDiUm/
   - [02. Forest State Classification](#02-forest-state-classification)
   - [03. Rapid Forest Damage Detection](#03-rapid-forest-damage-detection)
   - [04. Aboveground Biomass Mapping](#04-aboveground-biomass-mapping)
-- [Related Publications](#related-publications)
+- [Related Publications](#-related-publications)
 
 ## 📊 Data, Code & Reproducibility
 
