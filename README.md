@@ -41,8 +41,6 @@ ReSeDiUm/
   - [03. Rapid Forest Damage Detection](#03-rapid-forest-damage-detection)
   - [04. Aboveground Biomass Mapping](#04-aboveground-biomass-mapping)
 - [Related Publications](#related-publications)
-  <!-- - [ReSeDiUm Processing Library](#resedium-processing-library) -->
-
 
 ## 📊 Data, Code & Reproducibility
 
